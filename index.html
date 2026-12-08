@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حوّل · أي ملف إلى PDF</title>
+<meta name="description" content="حوّل أي ملف إلى PDF داخل جهازك: وورد، إكسل، باوربوينت، صور، نصوص. وأرسله على طول.">
+<meta name="theme-color" content="#FF4A1C">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="حوّل">
+<meta property="og:title" content="حوّل · أي ملف إلى PDF">
+<meta property="og:description" content="وورد، إكسل، باوربوينت، صور، نصوص… كلها تصير PDF جاهز للإرسال، داخل جهازك.">
+<meta property="og:image" content="https://abdulrahmanalhussinan.github.io/topdf/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/Alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="hero">
+    <div class="hero-in">
+      <div class="brand">
+        <h1 class="mark">حوّل</h1>
+        <span class="to"><i data-ic="arrow"></i>PDF</span>
+      </div>
+      <p class="lede">أي ملف يصير PDF، وترسله على طول.</p>
+      <ul class="kinds" aria-label="الأنواع">
+        <li>وورد</li><li>إكسل</li><li>باوربوينت</li><li>صور</li><li>PDF</li><li>نصوص</li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="drop" id="drop">
+      <button class="add" id="pick" type="button" aria-label="اختر ملفات"><i data-ic="plus"></i></button>
+      <div class="drop-txt">
+        <b>اختر ملفات</b>
+        <span class="only-fine">أو اسحبها هنا. تقدر تحط أكثر من ملف</span>
+        <span class="only-touch">تقدر تختار أكثر من ملف مرة وحدة</span>
+      </div>
+      <div class="drop-acts">
+        <button type="button" class="pill" id="cam"><i data-ic="camera"></i>صوّر ورقة</button>
+        <button type="button" class="pill" id="paste"><i data-ic="clip"></i>الصق</button>
+      </div>
+      <input type="file" id="files" multiple hidden>
+      <input type="file" id="camIn" accept="image/*" capture="environment" hidden>
+    </section>
+
+    <section class="list" id="list" hidden>
+      <div class="sec-head">
+        <h2>الملفات <span class="count" id="count"></span></h2>
+        <button type="button" class="link" id="clear">مسح الكل</button>
+      </div>
+      <ol class="items" id="items"></ol>
+      <button type="button" class="more" id="more"><i data-ic="plus"></i>أضف ملفات ثانية</button>
+    </section>
+
+    <section class="opts" id="opts" hidden>
+      <div class="sec-head"><h2>الإعدادات</h2></div>
+      <label class="field">
+        <span class="lbl">اسم الملف</span>
+        <span class="namebox"><input id="name" type="text" dir="auto" autocomplete="off" spellcheck="false" maxlength="120"><em>.pdf</em></span>
+      </label>
+      <div class="seg" id="segMerge" data-opt="merge" hidden>
+        <span class="lbl">الإخراج</span>
+        <div class="seg-b"><button type="button" data-v="1">ملف واحد</button><button type="button" data-v="0">كل ملف لحاله</button></div>
+      </div>
+      <div class="seg" id="segImg" data-opt="img" hidden>
+        <span class="lbl">الصور</span>
+        <div class="seg-b"><button type="button" data-v="a4">صفحة A4</button><button type="button" data-v="fit">قد الصورة</button></div>
+      </div>
+      <div class="seg" data-opt="q">
+        <span class="lbl">الجودة</span>
+        <div class="seg-b"><button type="button" data-v="hi">عالية</button><button type="button" data-v="lo">حجم أصغر</button></div>
+      </div>
+    </section>
+
+    <section class="result" id="result" hidden>
+      <div class="res-card">
+        <div class="doc" aria-hidden="true"><span class="doc-n" id="rPages">0</span><span class="doc-l">صفحة</span></div>
+        <div class="res-meta">
+          <span class="res-k">جاهز</span>
+          <b class="res-name" id="rName" dir="auto"></b>
+          <span class="res-info" id="rInfo"></span>
+        </div>
+      </div>
+      <div class="res-acts" id="rActs">
+        <button type="button" class="send" id="send"><i data-ic="share"></i>أرسل</button>
+        <button type="button" class="ghost" id="dl"><i data-ic="down"></i>نزّل</button>
+        <button type="button" class="ghost" id="open"><i data-ic="eye"></i>افتح</button>
+      </div>
+      <ol class="outs" id="outs" hidden></ol>
+      <button type="button" class="link again" id="again">ابدأ من جديد</button>
+    </section>
+
+    <p class="privacy"><i data-ic="lock"></i>التحويل كله يصير داخل جهازك. ملفاتك ما تنرفع لأي مكان.</p>
+  </main>
+
+  <div class="go-bar" id="gobar" hidden>
+    <button type="button" class="go" id="go"><span id="goTxt">حوّل إلى PDF</span><i data-ic="arrow"></i></button>
+  </div>
+</div>
+
+<div class="dropmask" id="dropmask"><div><i data-ic="down"></i><b>افلت الملفات هنا</b></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
